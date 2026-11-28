@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MF Enterprises — Connected Storefront, Booking & CRM Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* Base typography and independent scrollable workspace layout */
+    :root {
+      --s100: #fef3c7;
+      --s300: #fcd34d;
+      --s500: #d97706;
+      --s700: #b45309;
+      --s900: #78350f;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* Dynamic 5-step business preset theme utility classes */
+    .bg-s100 { background-color: var(--s100); }
+    .bg-s300 { background-color: var(--s300); }
+    .bg-s500 { background-color: var(--s500); }
+    .bg-s700 { background-color: var(--s700); }
+    .bg-s900 { background-color: var(--s900); }
+
+    .text-s500 { color: var(--s500); }
+    .text-s700 { color: var(--s700); }
+    .text-s900 { color: var(--s900); }
+
+    .border-s300 { border-color: var(--s300); }
+    .border-s500 { border-color: var(--s500); }
+
+    .hover-bg-s700:hover { background-color: var(--s700); }
+    .hover-border-s500:hover { border-color: var(--s500); }
+
+    /* MF Customer Relations Matrix & Workspace styling */
+    .matrix-scroll-container {
+      scrollbar-width: thin;
+      scrollbar-color: #94a3b8 #e2e8f0;
+    }
+    .matrix-cell-available {
+      background-color: #e3ece6;
+      color: #2f4838;
+      border: 1px solid #d1dfd6;
+    }
+    .matrix-cell-available:hover {
+      background-color: #cfe0d5;
+      border-color: #15803d;
+    }
+    .matrix-cell-selected {
+      background-color: #15803d !important;
+      color: #ffffff !important;
+      border: 1px solid #14532d !important;
+      font-weight: 800;
+    }
+    .matrix-cell-booked {
+      background-color: #f6e2c4;
+      color: #b45309;
+      border: 1px solid #ebd0a6;
+      font-weight: 700;
+    }
+    .matrix-cell-booked:hover {
+      background-color: #efd4ad;
+      border-color: #d97706;
+    }
+
+    /* 4-Month Macro Weekday Calendar Tile Styling */
+    .macro-day-tile {
+      transition: all 0.15s ease;
+    }
+    .macro-day-available {
+      background-color: #ffffff;
+      border-color: #cbd5e1;
+      color: #0f172a;
+    }
+    .macro-day-available:hover {
+      border-color: #15803d;
+      background-color: #f8fafc;
+      transform: translateY(-1px);
+    }
+    .macro-day-booked {
+      background-color: #fffbeb;
+      border-color: #fcd34d;
+      color: #0f172a;
+    }
+    .macro-day-booked:hover {
+      border-color: #d97706;
+      background-color: #fef3c7;
+      transform: translateY(-1px);
+    }
+    .macro-day-past {
+      background-color: #f1f5f9;
+      border-color: #e2e8f0;
+      color: #94a3b8;
+    }
+    .macro-day-past:hover {
+      background-color: #e2e8f0;
+    }
+    .macro-day-selected {
+      background-color: #f59e0b !important;
+      border-color: #b45309 !important;
+      color: #ffffff !important;
+      box-shadow: 0 4px 10px -2px rgba(217, 119, 6, 0.35);
+      transform: translateY(-1px);
+    }
+
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printable-report-area, #printable-report-area * {
+        visibility: visible;
+      }
+      #printable-report-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+      }
+    }
+
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-100 text-slate-900 antialiased">
+
+  <!-- Top Studio Header Bar (slate-900 dark chrome with MF Enterprises Growth Emblem & Active Business Switcher) -->
+  <header class="sticky top-0 z-40 bg-slate-900 text-white border-b border-slate-800 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      
+      <!-- Brand Identity & Active Business Selector -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <!-- Dynamic Demo Company Brand Logo & Badge -->
+          <div id="header-company-logo-box" class="w-11 h-11 rounded-xl bg-s500 text-white flex flex-col items-center justify-center shadow-sm border border-white/20 shrink-0">
+            <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" x2="6" y1="2" y2="4"/><line x1="10" x2="10" y1="2" y2="4"/><line x1="14" x2="14" y1="2" y2="4"/>
+            </svg>
+            <span class="text-[8px] font-black tracking-wider mt-0.5 leading-none">NR</span>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="header-company-badge-pill" class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-s100 text-s900">
+                NR • Demo Storefront
+              </span>
+              <span id="header-company-tagline" class="hidden sm:inline-block text-[11px] text-slate-400 truncate max-w-[320px]">Small-Batch Pacific Northwest Specialty Coffee</span>
+            </div>
+            <h1 id="header-company-title" class="text-sm sm:text-base font-extrabold tracking-tight text-white leading-tight mt-0.5">
+              Northwind Roasters — Storefront, Booking &amp; CRM
+            </h1>
+          </div>
+        </div>
+
+        <!-- Business Preset Switcher -->
+        <div class="flex items-center gap-2 bg-slate-800/90 border border-slate-700 rounded-xl px-2.5 py-1.5">
+          <label for="business-preset-select" class="text-[11px] font-semibold text-slate-400 hidden sm:inline">
+            Active Brand:
+          </label>
+          <select id="business-preset-select" onchange="switchBusinessPreset(this.value)" class="bg-transparent text-xs sm:text-sm font-bold text-white focus:outline-none cursor-pointer pr-1">
+            <option value="northwind" class="bg-slate-900 text-white">Northwind Roasters</option>
+            <option value="ember" class="bg-slate-900 text-white">Ember &amp; Wax Candles</option>
+            <option value="heritage" class="bg-slate-900 text-white">Heritage Apparel</option>
+            <option value="valley" class="bg-slate-900 text-white">Valley Harvest Farm</option>
+            <option value="crafts" class="bg-slate-900 text-white">Cedar &amp; Clay Craft Co.</option>
+            <option value="hearthstone" class="bg-slate-900 text-white">Hearthstone Bakery</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Workspace Navigation Tabs -->
+      <nav aria-label="Studio Workspace Navigation" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-1 lg:pb-0">
+        <button type="button" onclick="setActiveTab('storefront')" data-tab="storefront" class="nav-tab px-3.5 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap">
+          1. Customer Storefront
+        </button>
+        <button type="button" onclick="setActiveTab('contact')" data-tab="contact" class="nav-tab px-3.5 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap">
+          Contact &amp; Booking
+        </button>
+        <button type="button" onclick="setActiveTab('crm')" data-tab="crm" class="nav-tab inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap">
+          <span>CRM</span>
+          <span id="crm-nav-badge" class="px-2 py-0.5 rounded-full bg-amber-500 text-slate-950 text-[11px] font-extrabold leading-none">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Floating Notification Toast -->
+  <div id="studio-toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white border border-slate-700 rounded-2xl shadow-xl px-4 py-3 text-xs font-medium flex items-center gap-3">
+    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+    <span id="studio-toast-text">Action completed.</span>
+  </div>
+
+  <!-- Main Scrollable Studio Workspace -->
+  <main id="studio-main" class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-5">
+    <!-- Dynamic Tab Content Injected Here -->
+  </main>
+
+  <!-- Contact Script Templates & Print Preview Modal -->
+  <div id="crm-detail-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-client-name">
+    <div class="bg-white border border-slate-200 rounded-2xl shadow-2xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+      <!-- Modal Header -->
+      <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="modal-record-id" class="text-[11px] font-mono text-emerald-300 bg-emerald-500/20 px-2 py-0.5 rounded">MF WORKSPACE</span>
+            <span id="modal-source-badge" class="text-[11px] text-slate-300 bg-slate-800 px-2 py-0.5 rounded">Communication Scripts</span>
+          </div>
+          <h2 id="modal-client-name" class="text-lg font-extrabold text-white mt-1">Contact Script Templates</h2>
+        </div>
+        <button type="button" onclick="closeCrmModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white font-bold text-lg flex items-center justify-center transition" aria-label="Close modal">
+          ✕
+        </button>
+      </div>
+
+      <!-- Modal Scrollable Content -->
+      <div id="crm-modal-body" class="p-6 overflow-y-auto space-y-5 text-sm">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Studio Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-slate-800">MF Enterprises</span>
+        <span>•</span>
+        <span>Unified Storefront, 72-Hour Appointment Scheduling &amp; Customer Relations Studio</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <button type="button" onclick="resetDemoData()" class="text-slate-500 hover:text-amber-700 font-semibold underline transition">
+          Reset Demo Data
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. BUSINESS PRESETS & COMMUNICATION SCRIPT TEMPLATES
+     * =========================================================================
+     */
+    const BUSINESS_PRESETS = {
+      northwind: {
+        name: 'Northwind Roasters',
+        tagline: 'Small-Batch Pacific Northwest Specialty Coffee & Wholesale Supply',
+        badge: 'NR',
+        logoSvg: `<svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>`,
+        theme: { s100: '#fef3c7', s300: '#fcd34d', s500: '#d97706', s700: '#b45309', s900: '#78350f' },
+        products: [
+          { id: 'nw-1', sku: 'NW-101', name: 'Cascade Peak Espresso (5 lb)', category: 'Whole Bean', price: 68.00, unit: '5 lb bag', desc: 'Rich dark chocolate, toasted hazelnut, and caramel crema for commercial & office espresso bars.' },
+          { id: 'nw-2', sku: 'NW-102', name: 'Olympic Morning Blend (12 oz)', category: 'Retail Pack', price: 16.50, unit: '12 oz bag', desc: 'Balanced medium roast with bright citrus notes and smooth honey finish.' },
+          { id: 'nw-3', sku: 'NW-103', name: 'Cold Brew Concentrate Keg (2.5 Gal)', category: 'Tap Ready', price: 84.00, unit: '2.5 gal keg', desc: '18-hour cold-steeped organic single origin, ready for kegerator or pitcher service.' },
+          { id: 'nw-4', sku: 'NW-104', name: 'Co-Branded Office Counter Display', category: 'Wholesale Kit', price: 120.00, unit: 'Starter kit', desc: 'Includes 12 retail bags, custom QR reorder placard, and tasting cards.' }
+        ]
+      },
+      ember: {
+        name: 'Ember & Wax Candles',
+        tagline: 'Hand-Poured Botanical Soy Candles & Custom Event Apothecary',
+        badge: 'EW',
+        logoSvg: `<svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1.8 2.4 3 4.2 3 6a3 3 0 1 1-6 0c0-1.8 1.2-3.6 3-6Z"/><rect x="7" y="12" width="10" height="9" rx="2"/><line x1="7" y1="16" x2="17" y2="16"/></svg>`,
+        theme: { s100: '#ffe4e6', s300: '#fda4af', s500: '#e11d48', s700: '#be123c', s900: '#881337' },
+        products: [
+          { id: 'ew-1', sku: 'EW-201', name: 'Cedarwood & Smoked Vanilla (9 oz)', category: 'Signature Jar', price: 26.00, unit: '9 oz amber jar', desc: 'Warm Pacific cedar, Madagascar vanilla bean, and subtle hearth smoke with 55-hour burn.' },
+          { id: 'ew-2', sku: 'EW-202', name: 'Custom Event Apothecary Case (24 pc)', category: 'Bulk / Gifting', price: 360.00, unit: 'Case of 24', desc: 'Custom-labeled apothecary jars tailored for corporate summits, weddings, and client gifts.' },
+          { id: 'ew-3', sku: 'EW-203', name: 'Bergamot & White Tea Reed Diffuser', category: 'Boutique Home', price: 34.00, unit: '6 oz vessel', desc: 'Flameless continuous botanical fragrance crafted for hotel suites and reception lobbies.' }
+        ]
+      },
+      heritage: {
+        name: 'Heritage Apparel',
+        tagline: 'Heavyweight Workwear, Custom Embroidery & Team Outfitters',
+        badge: 'HA',
+        logoSvg: `<svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>`,
+        theme: { s100: '#e0f2fe', s300: '#7dd3fc', s500: '#0284c7', s700: '#0369a1', s900: '#0c4a6e' },
+        products: [
+          { id: 'ha-1', sku: 'HA-301', name: 'Cascade Heavyweight Chore Jacket', category: 'Outerwear', price: 94.00, unit: 'Single / Team', desc: '12 oz organic duck canvas with brass hardware and custom left-chest embroidery.' },
+          { id: 'ha-2', sku: 'HA-302', name: 'Field Crew Midweight Flannel', category: 'Shirting', price: 58.00, unit: 'Single / Team', desc: 'Brushed 8 oz cotton twill built for durability and year-round layering.' },
+          { id: 'ha-3', sku: 'HA-303', name: 'Custom Embroidered Team Pack (15 pc)', category: 'Bulk Outfitting', price: 690.00, unit: '15-piece bundle', desc: 'Includes digitized stitch setup, mixed sizing, and custom woven neck labels.' }
+        ]
+      },
+      valley: {
+        name: 'Valley Harvest Farm',
+        tagline: 'Regenerative Heirloom Produce, Orchard Fruit & Raw Honey',
+        badge: 'VH',
+        logoSvg: `<svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>`,
+        theme: { s100: '#dcfce7', s300: '#86efac', s500: '#16a34a', s700: '#15803d', s900: '#14532d' },
+        products: [
+          { id: 'vh-1', sku: 'VH-401', name: 'Chef’s Weekly Heirloom Crate (25 lb)', category: 'Restaurant Drop', price: 78.00, unit: '25 lb crate', desc: 'Harvested at dawn: rainbow carrots, Chioggia beets, baby greens, and culinary herbs.' },
+          { id: 'vh-2', sku: 'vh-402', name: 'Raw Meadow Wildflower Honey (1 Gal)', category: 'Apiary Bulk', price: 64.00, unit: '1 gallon pail', desc: 'Unfiltered, cold-extracted Willamette Valley blossom honey for bakeries and kitchens.' },
+          { id: 'vh-3', sku: 'VH-403', name: 'Orchard Honeycrisp & Pear Reserve', category: 'Seasonal Fruit', price: 48.00, unit: '20 lb box', desc: 'Crisp mountain-grown apples and Bartlett pears packed for hospitality & retail.' }
+        ]
+      },
+      crafts: {
+        name: 'Cedar & Clay Craft Co.',
+        tagline: 'Hand-Thrown Stoneware, Turned Wood & Custom Studio Commissions',
+        badge: 'CC',
+        logoSvg: `<svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5"/><path d="M12 12v9"/><path d="M12 12L4 7.5"/></svg>`,
+        theme: {
+          s100: '#f3e8ff',
+          s300: '#d8b4fe',
+          s500: '#7e22ce',
+          s700: '#6b21a8',
+          s900: '#3b0764'
+        },
+        products: [
+          { id: 'CC-01', name: 'Speckled Stoneware Pour-Over Set', category: 'Ceramics', price: 64.00, desc: 'Wheel-thrown stoneware dripper and carafe' },
+          { id: 'CC-02', name: 'Black Walnut End-Grain Board', category: 'Woodwork', price: 85.00, desc: 'Hand-finished Missouri black walnut serving board' },
+          { id: 'CC-03', name: 'Matte Glaze Ceramic Mug Pair', category: 'Ceramics', price: 48.00, desc: 'Set of two 14oz ergonomic studio mugs' },
+          { id: 'CC-04', name: 'Custom Laser-Engraved Keepsake Box', category: 'Custom', price: 72.00, desc: 'Dovetail joinery box with personalized lid' }
+        ]
+      },
+      hearthstone: {
+        name: 'Hearthstone Bakery',
+        tagline: 'Naturally Leavened Sourdough, Viennoiserie & Corporate Catering',
+        badge: 'HB',
+        logoSvg: `<svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"/><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="m4 8 16-4"/><path d="m8.86 6.78-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8"/></svg>`,
+        theme: { s100: '#ffedd5', s300: '#fdba74', s500: '#ea580c', s700: '#c2410c', s900: '#7c2d12' },
+        products: [
+          { id: 'hb-1', sku: 'HB-501', name: 'Executive Morning Pastry Platter', category: 'Catering', price: 85.00, unit: 'Serves 18–20', desc: 'Assorted cultured-butter croissants, seasonal fruit danishes, and morning buns.' },
+          { id: 'hb-2', sku: 'HB-502', name: 'Country Levain Sourdough Loaves (10 pk)', category: 'Wholesale Bread', price: 65.00, unit: '10 loaves', desc: '36-hour cold-fermented organic stone-milled wheat sourdough with blistered crust.' },
+          { id: 'hb-3', sku: 'HB-503', name: 'Artisan Boxed Lunch & Brioche Assortment', category: 'Event Drop', price: 160.00, unit: '12 boxed meals', desc: 'House-baked brioche sandwiches, seasonal greens, and brown-butter sea salt cookies.' }
+        ]
+      }
+    };
+
+    const CRM_SCRIPT_TEMPLATES = [
+      { id: 'TPL-01', category: 'Scheduling', title: 'Appointment Confirmation & Prep', body: 'Hi {{name}},\n\nThank you for scheduling a {{topic}} session with {{business}} on {{date}} at {{time}}. We have reserved your time slot and prepared your account notes.\n\nPlease reply if you have any files or questions ahead of our meeting.\n\nWarm regards,\n{{business}} Team' },
+      { id: 'TPL-02', category: 'Scheduling', title: '72-Hour Reminder & Agenda Check', body: 'Hello {{name}},\n\nThis is a friendly reminder of your upcoming {{topic}} appointment with {{business}} on {{date}} at {{time}}.\n\nWe look forward to connecting with you!' },
+      { id: 'TPL-03', category: 'Scheduling', title: 'Reschedule / Alternate Slot Offer', body: 'Hi {{name}},\n\nWe received your request regarding {{topic}}. If you would like to adjust your {{date}} ({{time}}) time slot, let us know what weekday morning or afternoon works best and we will update your schedule right away.\n\nBest,\n{{business}}' },
+      { id: 'TPL-04', category: 'Wholesale / Orders', title: 'Bulk Order & Quote Follow-Up', body: 'Hi {{name}},\n\nThank you for reaching out to {{business}} about {{topic}}. Based on your inquiry, we have prepared volume pricing and fulfillment lead times to review during our {{date}} at {{time}} consultation.\n\nBest regards,\n{{business}} Account Desk' },
+      { id: 'TPL-05', category: 'Onboarding', title: 'New Storefront Account Welcome', body: 'Welcome to {{business}}, {{name}}!\n\nWe are excited to kick off your onboarding during our {{date}} ({{time}}) session. Your customer profile is active and ready for recurring orders and priority support.\n\nSincerely,\n{{business}}' },
+      { id: 'TPL-06', category: 'Onboarding', title: 'Post-Onboarding 7-Day Check-In', body: 'Hi {{name}},\n\nChecking in following your recent {{topic}} setup with {{business}}. How is everything running so far? Let us know if you would like any adjustments to your schedule or order cadence.' },
+      { id: 'TPL-07', category: 'Support', title: 'Priority Support Resolution', body: 'Hi {{name}},\n\nThank you for bringing your {{topic}} request to our attention. We have updated your account and logged the resolution notes. Please reach out anytime if further assistance is needed.' },
+      { id: 'TPL-08', category: 'Retention', title: 'Quarterly Account & Lifecycle Review', body: 'Hello {{name}},\n\nAs a valued {{business}} partner, we would love to review your upcoming seasonal needs during our {{date}} at {{time}} session. Thank you for growing with us!' }
+    ];
+
+    /**
+     * =========================================================================
+     * 2. DATE, STORAGE & CUSTOMER SEED HELPERS
+     * =========================================================================
+     */
+    const STORAGE_KEY_CRM = 'mf_studio_crm_records_v4';
+    const STORAGE_KEY_CUSTOMERS = 'mf_studio_crm_customers_v4';
+
+    function formatIsoDate(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function parseIsoDate(isoStr) {
+      const parts = (isoStr || '').split('-').map(Number);
+      if (parts.length !== 3 || parts.some(isNaN)) return new Date(2026, 10, 30);
+      return new Date(parts[0], parts[1] - 1, parts[2]);
+    }
+
+    function addDaysIso(isoStr, deltaDays) {
+      const dt = parseIsoDate(isoStr);
+      dt.setDate(dt.getDate() + deltaDays);
+      return formatIsoDate(dt);
+    }
+
+    function formatMatrixDate(isoStr) {
+      const dt = parseIsoDate(isoStr);
+      return `${dt.getMonth() + 1}/${dt.getDate()}/${dt.getFullYear()}`;
+    }
+
+    function formatReadableDate(isoStr) {
+      const dt = parseIsoDate(isoStr);
+      return dt.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+    }
+
+    function getSeedCustomers() {
+      return [
+        { id: 'CUST-101', presetKey: 'northwind', name: 'Elena Rostova', company: 'CedarWorks Studio', email: 'elena.rostova@cedarworks.io', phone: '(206) 555-0148', customerSince: '2025-03-14', totalOrders: 14, lifetimeValue: 2840.00, lifecycleStage: 'VIP / Repeat Tier' },
+        { id: 'CUST-102', presetKey: 'northwind', name: 'Marcus Vance', company: 'Harbor Bistro', email: 'mvance@harborbistro.com', phone: '(206) 555-0192', customerSince: '2025-08-22', totalOrders: 8, lifetimeValue: 1620.00, lifecycleStage: 'Active Account' },
+        { id: 'CUST-103', presetKey: 'northwind', name: 'Claire Lin', company: 'Puget Tech Labs', email: 'clin@pugettechlabs.com', phone: '(425) 555-0174', customerSince: '2026-01-10', totalOrders: 4, lifetimeValue: 910.00, lifecycleStage: 'Onboarding Complete' },
+        { id: 'CUST-201', presetKey: 'ember', name: 'Simone Sterling', company: 'Sterling Events Co.', email: 'simone@sterlingevents.co', phone: '(503) 555-0119', customerSince: '2025-05-04', totalOrders: 6, lifetimeValue: 2160.00, lifecycleStage: 'VIP / Repeat Tier' },
+        { id: 'CUST-202', presetKey: 'ember', name: 'Gavin Mercer', company: 'Willamette Boutique Hotel', email: 'gmercer@willamettehotel.com', phone: '(503) 555-0183', customerSince: '2026-02-18', totalOrders: 3, lifetimeValue: 1080.00, lifecycleStage: 'Active Account' },
+        { id: 'CUST-301', presetKey: 'heritage', name: 'Devon Brooks', company: 'Summit Trail Builders', email: 'dbrooks@summittrailbuilders.org', phone: '(360) 555-0165', customerSince: '2024-11-09', totalOrders: 11, lifetimeValue: 4920.00, lifecycleStage: 'VIP / Repeat Tier' },
+        { id: 'CUST-401', presetKey: 'valley', name: 'Chef Julianna Cho', company: 'Hearth & Root Kitchen', email: 'jcho@hearthandroot.com', phone: '(503) 555-0137', customerSince: '2025-04-12', totalOrders: 19, lifetimeValue: 3420.00, lifecycleStage: 'VIP / Repeat Tier' },
+        { id: 'CUST-501', presetKey: 'hearthstone', name: 'Liam O’Connor', company: 'Northstar Media Group', email: 'liam@northstarmedia.com', phone: '(206) 555-0151', customerSince: '2025-09-02', totalOrders: 12, lifetimeValue: 2490.00, lifecycleStage: 'Active Account' }
+      ];
+    }
+
+    function getSeedCrmRecords() {
+      return [
+        {
+          id: 'CRM-1042',
+          customerId: 'CUST-101',
+          business: 'Northwind Roasters',
+          presetKey: 'northwind',
+          name: 'Elena Rostova',
+          email: 'elena.rostova@cedarworks.io',
+          date: '2026-11-27',
+          time: '6:00 AM',
+          dateTime: '2026-11-27 6:00 AM',
+          topic: 'Product / Bulk Order',
+          message: 'Quarterly 40 lb Cascade Peak Espresso standing order + co-branded office placard refresh.',
+          followUpDate: '2026-12-04',
+          status: 'Scheduled',
+          source: 'MF Customer Workspace',
+          submittedAt: '2026-11-20T09:15:00Z',
+          lastReply: ''
+        },
+        {
+          id: 'CRM-1045',
+          customerId: 'CUST-102',
+          business: 'Northwind Roasters',
+          presetKey: 'northwind',
+          name: 'Marcus Vance',
+          email: 'mvance@harborbistro.com',
+          date: '2026-11-30',
+          time: '9:00 AM',
+          dateTime: '2026-11-30 9:00 AM',
+          topic: 'Consultation',
+          message: 'Interested in adding 2 Cold Brew Concentrate kegs per week for brunch service.',
+          followUpDate: '2026-12-07',
+          status: 'New',
+          source: 'In-Frame Contact Us',
+          submittedAt: '2026-11-26T14:22:00Z',
+          lastReply: ''
+        },
+        {
+          id: 'CRM-1048',
+          customerId: 'CUST-103',
+          business: 'Northwind Roasters',
+          presetKey: 'northwind',
+          name: 'Claire Lin',
+          email: 'clin@pugettechlabs.com',
+          date: '2026-12-02',
+          time: '5:30 AM',
+          dateTime: '2026-12-02 5:30 AM',
+          topic: 'Storefront Onboarding',
+          message: 'Early morning delivery window verification for Building B breakroom.',
+          followUpDate: '2026-12-10',
+          status: 'Confirmed',
+          source: 'MF Customer Workspace',
+          submittedAt: '2026-11-22T11:05:00Z',
+          lastReply: ''
+        },
+        {
+          id: 'CRM-1051',
+          customerId: 'CUST-101',
+          business: 'Northwind Roasters',
+          presetKey: 'northwind',
+          name: 'Elena Rostova',
+          email: 'elena.rostova@cedarworks.io',
+          date: '2027-01-14',
+          time: '10:30 AM',
+          dateTime: '2027-01-14 10:30 AM',
+          topic: 'Account Review',
+          message: 'Q1 2027 wholesale pricing tier & seasonal single-origin tasting.',
+          followUpDate: '2027-01-21',
+          status: 'Scheduled',
+          source: 'MF Customer Workspace',
+          submittedAt: '2026-11-24T16:40:00Z',
+          lastReply: ''
+        },
+        {
+          id: 'CRM-2011',
+          customerId: 'CUST-201',
+          business: 'Ember & Wax Candles',
+          preset
