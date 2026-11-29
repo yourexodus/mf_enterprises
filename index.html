@@ -6686,8 +6686,7 @@
       if (!main) return;
       if (state.activeTab === 'storefront') {
         main.innerHTML = renderStorefrontPage();
-        mfRenderStorefrontCalendar();
-        mfSetStorefrontTimes();
+         
       }
       else if (state.activeTab === 'admin') main.innerHTML = renderAdminPage();
       else if (state.activeTab === 'crm') main.innerHTML = renderCustomerRelationsPage();
