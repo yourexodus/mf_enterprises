@@ -529,6 +529,25 @@
     <!-- Main Dynamic Workspace Container -->
     <main id="workspace-main" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-5 py-5"></main>
 
+    <!-- Contact & Schedule drawer stays inside the embedded studio iframe -->
+    <div id="storefront-contact-overlay" class="fixed inset-0 z-[80] hidden">
+      <button type="button" class="absolute inset-0 w-full h-full bg-slate-950/60 backdrop-blur-sm cursor-default"
+        onclick="closeStorefrontContactCalendar()" aria-label="Close Contact & Schedule"></button>
+      <aside class="absolute inset-y-0 right-0 w-full max-w-5xl bg-white shadow-2xl flex flex-col overflow-hidden border-l border-slate-200">
+        <div class="shrink-0 bg-slate-900 text-white px-4 py-3 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="text-sm font-extrabold">Contact &amp; Schedule</div>
+            <div class="text-[11px] text-slate-300">Customer inquiry and appointment booking</div>
+          </div>
+          <button type="button" onclick="closeStorefrontContactCalendar()"
+            class="shrink-0 rounded-lg bg-white/10 hover:bg-white/20 px-3 py-2 text-sm font-bold"
+            aria-label="Close Contact & Schedule">✕</button>
+        </div>
+        <iframe id="storefront-contact-frame" title="Contact & Schedule"
+          class="flex-1 min-h-0 w-full border-0 bg-white"></iframe>
+      </aside>
+    </div>
+
     <!-- Thank You Order & Invoice Confirmation Modal -->
     <div id="order-modal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-xs items-center justify-center p-4">
       <div class="bg-white rounded-2xl max-w-lg w-full border border-slate-200 shadow-2xl overflow-hidden">
@@ -1607,7 +1626,30 @@
       if (custEmail) params.set('customerEmail', custEmail);
       if (bagSummary) params.set('bagItems', bagSummary);
 
-      window.open(`ContacUS_storefront_And_crm_studio.html?${params.toString()}`, '_blank', 'noopener,noreferrer');
+      const overlay = document.getElementById('storefront-contact-overlay');
+      const contactFrame = document.getElementById('storefront-contact-frame');
+      if (!overlay || !contactFrame) {
+        console.error('Contact & Schedule drawer elements are missing.');
+        return;
+      }
+
+      // Load the dedicated Contact & Booking experience inside a drawer
+      // contained within this embedded studio iframe.
+      const contactUrl = `ContacUS_storefront_And_crm_studio_drawer.html?${params.toString()}`;
+      if (contactFrame.getAttribute('src') !== contactUrl) {
+        contactFrame.src = contactUrl;
+      }
+      overlay.classList.remove('hidden');
+      document.body.dataset.contactDrawerPreviousOverflow = document.body.style.overflow || '';
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeStorefrontContactCalendar() {
+      const overlay = document.getElementById('storefront-contact-overlay');
+      if (!overlay) return;
+      overlay.classList.add('hidden');
+      document.body.style.overflow = document.body.dataset.contactDrawerPreviousOverflow || '';
+      delete document.body.dataset.contactDrawerPreviousOverflow;
     }
 
     function renderStorefrontPage() {
@@ -5358,6 +5400,10 @@
       else if (state.activeTab === 'audit') main.innerHTML = renderAuditPage();
       else if (state.activeTab === 'vendor') main.innerHTML = renderVendorPage();
     }
+
+    window.addEventListener('keydown', event => {
+      if (event.key === 'Escape') closeStorefrontContactCalendar();
+    });
 
     window.addEventListener('DOMContentLoaded', () => {
       switchBusinessPreset('roasters');
