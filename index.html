@@ -1861,13 +1861,13 @@
         `
         : `
           <div class="flex justify-end mb-3">
-            <button
+           /* <button
               type="button"
               onclick="openStorefrontContactFrame()"
               class="inline-flex items-center gap-2 rounded-lg border border-s500 bg-s500 px-4 py-2 text-xs font-bold text-white hover-bg-s700 shadow-xs transition"
             >
               Contact ${preset.name} <span aria-hidden="true">◫</span>
-            </button>
+            </button> */
           </div>
         `;
 
@@ -6686,7 +6686,8 @@
       if (!main) return;
       if (state.activeTab === 'storefront') {
         main.innerHTML = renderStorefrontPage();
-        /*mfRenderStorefrontCalendar();  mfSetStorefrontTimes(); */
+        mfRenderStorefrontCalendar();
+        mfSetStorefrontTimes();
       }
       else if (state.activeTab === 'admin') main.innerHTML = renderAdminPage();
       else if (state.activeTab === 'crm') main.innerHTML = renderCustomerRelationsPage();
